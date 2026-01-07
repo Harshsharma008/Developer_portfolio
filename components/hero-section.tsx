@@ -66,7 +66,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            Hi, I'm <span className="text-foreground text-accent-glow">Harsh Sharma</span>
+            Hi, I'm <span className="text-foreground text-accent-glow">Harsh</span>
             <br />
             <span className="text-4xl md:text-6xl text-muted-foreground font-light">MERN Stack Developer</span>
           </motion.h1>
@@ -81,12 +81,12 @@ export function HeroSection() {
             and full-stack solutions.
           </motion.p>
 
-          <motion.div
+          {/* <motion.div
             className="flex flex-col sm:flex-row gap-6 justify-center items-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-          >
+          > */}
             {/* <Button
               size="lg"
               className="bg-foreground text-background hover:bg-foreground/90 accent-glow group px-8 py-6 text-lg font-semibold"
@@ -96,7 +96,7 @@ export function HeroSection() {
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button> */}
 
-            <Button
+            {/* <Button
               size="lg"
               variant="outline"
               className="border-border text-foreground hover:bg-muted hover:text-foreground bg-transparent backdrop-blur-sm px-8 py-6 text-lg"
@@ -104,9 +104,9 @@ export function HeroSection() {
             >
               <Eye className="mr-2 h-5 w-5" />
               View Projects
-            </Button>
+            </Button> */}
 
-            <Button
+            {/* <Button
               size="lg"
               variant="ghost"
               className="text-muted-foreground hover:text-foreground hover:bg-muted/50 px-8 py-6 text-lg"
@@ -114,7 +114,7 @@ export function HeroSection() {
               <Download className="mr-2 h-5 w-5" />
               Resume
             </Button>
-          </motion.div>
+          </motion.div> */}
 
           <motion.div
             className="mt-16 flex flex-wrap justify-center gap-4"

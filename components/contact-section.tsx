@@ -70,19 +70,19 @@ ${formData.message}
     {
       icon: Mail,
       label: "Email",
-      value: "harsh.sharma@email.com",
-      href: "mailto:harsh.sharma@email.com",
+      value: "Harsh.sharma@email.com",
+      href: "mailto:Harsh.sharma@email.com",
     },
     {
       icon: Phone,
       label: "Phone",
-      value: "+1 (555) 123-4567",
-      href: "tel:+15551234567",
+      value: "+91 8890246787",
+      href: "tel:+91 8890246787",
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "San Francisco, CA",
+      value: "Gurugram, Haryana",
       href: "#",
     },
   ]

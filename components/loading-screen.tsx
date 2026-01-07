@@ -12,7 +12,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
   useEffect(() => {
     const timers = [
-      setTimeout(() => setCurrentStep(1), 1000), // Show "Hi, I am Harsh Sharma"
+      setTimeout(() => setCurrentStep(1), 1000), // Show "Hi, I am Harsh"
       setTimeout(() => setCurrentStep(2), 3500), // Show "MERN Stack Developer"
       setTimeout(() => setCurrentStep(3), 6000), // Show loading animation
       setTimeout(() => onComplete(), 8000), // Complete loading
@@ -50,7 +50,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               transition={{ duration: 0.8 }}
               className="space-y-4"
             >
-              <h1 className="text-4xl md:text-6xl font-bold text-foreground typewriter">Hi, I am Harsh Sharma</h1>
+              <h1 className="text-4xl md:text-6xl font-bold text-foreground typewriter">Hi, I am Harsh</h1>
             </motion.div>
           )}
 

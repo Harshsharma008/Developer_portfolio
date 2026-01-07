@@ -56,11 +56,11 @@ export function AboutSection() {
               <div className="flex items-center space-x-4 mb-6">
                 <div className="w-20 h-20 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center">
                   {/* <span className="text-2xl font-bold text-background">HS</span> */}
-                  <Image src="/harsh.png" className="rounded-full" alt="Harsh Sharma" width={100} height={100} />
+                  <Image src="/Harsh.png" className="rounded-full" alt="Harsh" width={100} height={100} />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-foreground">Harsh Sharma</h3>
-                  <p className="text-secondary">Full-Stack Developer</p>
+                  <p className="text-primary">Full-Stack Developer</p>
                 </div>
               </div>
               <p className="text-card-foreground leading-relaxed">

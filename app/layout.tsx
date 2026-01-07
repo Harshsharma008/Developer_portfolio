@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Harsh Sharma - MERN Stack Developer & Freelancer",
+  title: "Harsh - MERN Stack Developer & Freelancer",
   description:
     "Building scalable web apps that convert ideas into reality. Expert MERN Stack Developer available for freelance projects.",
   generator: "v0.app",

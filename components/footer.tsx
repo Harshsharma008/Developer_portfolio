@@ -7,9 +7,9 @@ import { Github, Linkedin, Mail, Twitter, ArrowUp } from "lucide-react"
 export function Footer() {
   const socialLinks = [
     { icon: Github, href: "https://github.com/Harshsharma008", label: "GitHub" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/harsh-sharma-01jan2002/", label: "LinkedIn" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/Harsh-sharma-01jan2002/", label: "LinkedIn" },
     // { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Mail, href: "mailto:harshsharma01012002@gmail.com", label: "Email" },
+    { icon: Mail, href: "mailto:Harshsharma01012002@gmail.com", label: "Email" },
   ]
 
   const quickLinks = [
@@ -94,7 +94,7 @@ export function Footer() {
             viewport={{ once: true }}
             className="text-muted-foreground text-sm mb-4 md:mb-0"
           >
-            © 2024 Harsh Sharma. All rights reserved. Built with Next.js & Tailwind CSS.
+            © 2024 Harsh. All rights reserved. Built with Next.js & Tailwind CSS.
           </motion.p>
 
           <motion.div

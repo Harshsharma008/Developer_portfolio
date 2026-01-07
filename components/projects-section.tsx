@@ -1,16 +1,17 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Card } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { ExternalLink, Github, Search } from "lucide-react"
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { ExternalLink, Github, Search } from "lucide-react";
+import Link from "next/link";
 
 export function ProjectsSection() {
-  const [searchTerm, setSearchTerm] = useState("")
-  const [selectedFilter, setSelectedFilter] = useState("All")
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedFilter, setSelectedFilter] = useState("All");
 
   const projects = [
     {
@@ -27,7 +28,8 @@ export function ProjectsSection() {
     {
       id: 2,
       title: "Real-Time Chat App",
-      description: "Scalable chat application with real-time messaging, file sharing, and video calls using WebRTC.",
+      description:
+        "Developed a scalable real-time chat application using React and Firebase, enabling instant messaging and efficient user communication.",
       image: "/chat-application-interface.png",
       tech: ["React", "Express", "Socket.io", "WebRTC", "Redis"],
       category: "Real-Time",
@@ -36,29 +38,31 @@ export function ProjectsSection() {
     },
     {
       id: 3,
-      title: "Task Management System",
+      title: "Property Management System",
       description:
-        "Collaborative project management tool with Kanban boards, time tracking, and team collaboration features.",
+        "Collaborative property management tool with property listing, staff management.",
       image: "/kanban-board-project-management.jpg",
       tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
       category: "Full-Stack",
-      demo: "#",
+      demo: "https://property-management-syst.vercel.app/auth/login",
       github: "#",
     },
     {
       id: 4,
-      title: "Social Media Dashboard",
-      description: "Analytics dashboard for social media management with data visualization and automated reporting.",
+      title: "Movie platform",
+      description:
+        "A movie platform where you can see the details of the movies.",
       image: "/social-media-analytics-dashboard.png",
-      tech: ["React", "D3.js", "Node.js", "MongoDB", "Chart.js"],
+      tech: ["React","demo apis", "Tailwind CSS","Vite"],
       category: "Frontend",
-      demo: "#",
+      demo: "movix-iota-nine.vercel.app",
       github: "#",
     },
     {
       id: 5,
       title: "API Gateway Service",
-      description: "Microservices API gateway with rate limiting, authentication, and request routing capabilities.",
+      description:
+        "Microservices API gateway with rate limiting, authentication, and request routing capabilities.",
       image: "/api-gateway-architecture.png",
       tech: ["Node.js", "Express", "Redis", "JWT", "Docker"],
       category: "Backend",
@@ -68,24 +72,28 @@ export function ProjectsSection() {
     {
       id: 6,
       title: "Management System",
-      description: "Educational platform with course management, video streaming, and progress tracking for students.",
+      description:
+        "Educational platform with course management, video streaming, and progress tracking for students.",
       image: "/online-learning-platform.png",
       tech: ["React", "Node.js", "MongoDB", "AWS S3", "Stripe"],
       category: "Full-Stack",
       demo: "#",
       github: "#",
     },
-  ]
+  ];
 
-  const filters = ["All", "Full-Stack", "Frontend", "Backend", "Real-Time"]
+  const filters = ["All", "Full-Stack", "Frontend", "Backend", "Real-Time"];
 
   const filteredProjects = projects.filter((project) => {
     const matchesSearch =
       project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.tech.some((tech) => tech.toLowerCase().includes(searchTerm.toLowerCase()))
-    const matchesFilter = selectedFilter === "All" || project.category === selectedFilter
-    return matchesSearch && matchesFilter
-  })
+      project.tech.some((tech) =>
+        tech.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    const matchesFilter =
+      selectedFilter === "All" || project.category === selectedFilter;
+    return matchesSearch && matchesFilter;
+  });
 
   return (
     <section id="projects" className="py-20 relative">
@@ -100,7 +108,8 @@ export function ProjectsSection() {
             Featured <span className="text-zinc-500">Projects</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-            Explore my latest work showcasing modern web development techniques and innovative solutions.
+            Explore my latest work showcasing modern web development techniques
+            and innovative solutions.
           </p>
         </motion.div>
 
@@ -128,7 +137,11 @@ export function ProjectsSection() {
                 variant={selectedFilter === filter ? "default" : "outline"}
                 size="sm"
                 onClick={() => setSelectedFilter(filter)}
-                className={selectedFilter === filter ? "bg-secondary text-secondary-foreground" : ""}
+                className={
+                  selectedFilter === filter
+                    ? "bg-secondary text-secondary-foreground"
+                    : ""
+                }
               >
                 {filter}
               </Button>
@@ -157,27 +170,40 @@ export function ProjectsSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="flex space-x-2">
-                      <Button size="sm" className="bg-secondary text-secondary-foreground">
-                        <ExternalLink className="h-4 w-4 mr-1" />
-                        Demo
-                      </Button>
+                    {/* <div className="flex space-x-2">
+                      <Link
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Button
+                          size="sm"
+                          className="bg-secondary text-secondary-foreground"
+                        >
+                          <ExternalLink className="h-4 w-4 mr-1" />
+                          Demo
+                        </Button>
+                      </Link>
                       <Button size="sm" variant="outline">
                         <Github className="h-4 w-4 mr-1" />
                         Code
                       </Button>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
 
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-xl font-bold text-card-foreground">{project.title}</h3>
+                    <h3 className="text-xl font-bold text-card-foreground">
+                      {project.title}
+                    </h3>
                     <Badge variant="secondary" className="text-xs">
                       {project.category}
                     </Badge>
                   </div>
-                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{project.description}</p>
+                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
+                    {project.description}
+                  </p>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
                       <Badge key={tech} variant="outline" className="text-xs">
@@ -192,11 +218,17 @@ export function ProjectsSection() {
         </div>
 
         {filteredProjects.length === 0 && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-12">
-            <p className="text-muted-foreground text-lg">No projects found matching your search criteria.</p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-12"
+          >
+            <p className="text-muted-foreground text-lg">
+              No projects found matching your search criteria.
+            </p>
           </motion.div>
         )}
       </div>
     </section>
-  )
+  );
 }
