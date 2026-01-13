@@ -4,8 +4,6 @@ import { motion } from "framer-motion"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Code, Database, Smartphone, Zap, Globe, Shield } from "lucide-react"
-import Router from "next/router"
-
 export function ServicesSection() {
   const services = [
     {
@@ -51,8 +49,11 @@ export function ServicesSection() {
     // },
   ]
 
-  const handleServiceClick=()=>{
-    Router.push("/contact")
+  const handleServiceClick = () => {
+    const contactSection = document.getElementById("contact")
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth", block: "start" })
+    }
   }
   return (
     <section id="services" className="py-20 relative">
@@ -105,8 +106,10 @@ export function ServicesSection() {
                   <div className="text-center mb-4">
                     <span className="text-2xl font-bold text-zinc-500">{service.price}</span>
                   </div>
-                  <Button className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90"
-                  onClick={() => handleServiceClick()}>
+                  <Button 
+                    className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 cursor-pointer"
+                    onClick={handleServiceClick}
+                  >
                     Get Started
                   </Button>
                 </div>
@@ -122,7 +125,11 @@ export function ServicesSection() {
           className="text-center mt-12"
         >
           <p className="text-muted-foreground mb-6">Need a custom solution? Let's discuss your project requirements.</p>
-          <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 neon-glow">
+          <Button 
+            size="lg" 
+            className="bg-accent text-accent-foreground hover:bg-accent/90 neon-glow cursor-pointer"
+            onClick={handleServiceClick}
+          >
             Schedule a Consultation
           </Button>
         </motion.div>

@@ -2,8 +2,9 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
+import emailjs from "@emailjs/browser"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -24,21 +25,43 @@ export function ContactSection() {
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
+  const [errorMessage, setErrorMessage] = useState<string>("")
+
+  // Initialize EmailJS when component mounts
+  useEffect(() => {
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '2QMd122AJIdMwehJM'
+    if (publicKey) {
+      try {
+        emailjs.init(publicKey)
+      } catch (error) {
+        console.error("Failed to initialize EmailJS:", error)
+      }
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
     setSubmitStatus("idle")
+    setErrorMessage("")
+
+    // Validate required fields
+    if (!formData.name || !formData.email || !formData.message) {
+      setSubmitStatus("error")
+      setErrorMessage("Please fill in all required fields (Name, Email, and Project Details).")
+      setIsSubmitting(false)
+      return
+    }
 
     try {
       await sendEmail({
         name: formData.name,
         email: formData.email,
-        subject: `New Project Inquiry - ${formData.projectType}`,
+        subject: `New Project Inquiry - ${formData.projectType || "General Inquiry"}`,
         message: `
-Project Type: ${formData.projectType}
-Budget: ${formData.budget}
-Timeline: ${formData.timeline}
+Project Type: ${formData.projectType || "Not specified"}
+Budget: ${formData.budget || "Not specified"}
+Timeline: ${formData.timeline || "Not specified"}
 
 Message:
 ${formData.message}
@@ -54,9 +77,10 @@ ${formData.message}
         timeline: "",
         message: "",
       })
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error sending email:", error)
       setSubmitStatus("error")
+      setErrorMessage(error?.message || "Failed to send message. Please try again or contact me directly.")
     } finally {
       setIsSubmitting(false)
     }
@@ -70,8 +94,8 @@ ${formData.message}
     {
       icon: Mail,
       label: "Email",
-      value: "Harsh.sharma@email.com",
-      href: "mailto:Harsh.sharma@email.com",
+      value: "harsharma012002@gmail.com",
+      href: "mailto:harsharma012002@gmail.com",
     },
     {
       icon: Phone,
@@ -118,9 +142,9 @@ ${formData.message}
               )}
 
               {submitStatus === "error" && (
-                <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg flex items-center gap-3">
-                  <AlertCircle className="h-5 w-5 text-red-500" />
-                  <p className="text-red-500">Failed to send message. Please try again or contact me directly.</p>
+                <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg flex items-start gap-3">
+                  <AlertCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" />
+                  <p className="text-red-500 text-sm">{errorMessage || "Failed to send message. Please try again or contact me directly."}</p>
                 </div>
               )}
 
